@@ -1,0 +1,40 @@
+#!/usr/bin/expect -f
+# Primjena pravila na routeru u Safe Modeu (kao Ctrl+X u WinBox terminalu).
+#   ./vj3/safe-mode.exp <datoteka-s-naredbama.rsc>
+# 1. Ctrl+X -> Safe Mode (prompt <SAFE>)
+# 2. naredbe iz datoteke, jedna po jedna
+# 3. provjera da domacin i dalje moze upravljati routerom (nova SSH veza na ether3)
+# 4. ako radi: Ctrl+X = trajno spremi; ako ne: Ctrl+D = izadi i ponisti sve promjene
+set timeout 20
+set datoteka [lindex $argv 0]
+set f [open $datoteka r]
+set naredbe [split [read $f] "\n"]
+close $f
+
+# admin+ct: bez boja (c) i bez automatskog prepoznavanja terminala (t)
+spawn ssh -tt -o BatchMode=yes admin+ct@grs-router
+expect -re {\] > ?$}
+send "\x18"
+expect {
+  "<SAFE>" { send_user "\n== Safe Mode UKLJUCEN ==\n" }
+  timeout  { send_user "\nSafe Mode se nije ukljucio\n"; exit 1 }
+}
+foreach n $naredbe {
+  if {[string trim $n] eq "" || [string match "#*" [string trim $n]]} { continue }
+  send "$n\r"
+  expect -re {<SAFE> ?$}
+}
+
+send_user "\n== Provjera: radi li upravljanje s domacina (nova SSH veza na ether3)? ==\n"
+if {[catch {exec ssh -n -o BatchMode=yes -o ConnectTimeout=5 grs-router {:put "upravljanje-ok"}} izlaz] || ![string match "*upravljanje-ok*" $izlaz]} {
+  send_user "\n!! Upravljanje NE radi -> Ctrl+D (ponisti promjene)\n"
+  send "\x04"
+  expect eof
+  exit 2
+}
+send_user "upravljanje radi\n"
+send "\x18"
+expect -re {\] > ?$}
+send_user "\n== Safe Mode ISKLJUCEN, promjene trajno spremljene ==\n"
+send "/quit\r"
+expect eof

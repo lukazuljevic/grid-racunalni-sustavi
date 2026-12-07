@@ -1,0 +1,40 @@
+Columns: CHAIN, ACTION, BYTES, PACKETS
+ # CHAIN    ACTION    BYTES  PACKETS
+;;; IN: postojece veze
+ 0 input    accept   88 128      334
+;;; IN: neispravni paketi
+ 1 input    drop          0        0
+;;; IN: ping
+ 2 input    accept        0        0
+;;; IN: upravljanje (ether3)
+ 3 input    accept      240        4
+;;; IN: upravljanje kroz VPN
+ 4 input    accept        0        0
+;;; IN: DNS i DHCP servisi
+ 5 input    accept      677       11
+;;; IN: DNS (TCP) servisi
+ 6 input    accept        0        0
+;;; IN: DNS i DHCP IoT
+ 7 input    accept      306        5
+;;; IN: sve ostalo
+ 8 input    drop        600       10
+;;; FWD: postojece veze
+ 9 forward  accept  120 180      525
+;;; FWD: neispravni paketi
+10 forward  drop          0        0
+;;; FWD: servisi -> internet
+11 forward  accept      236        3
+;;; FWD: IoT -> internet
+12 forward  accept       84        1
+;;; FWD: servisi -> IoT
+13 forward  accept      168        2
+;;; FWD: VPN -> sve zone
+14 forward  accept      660       11
+;;; FWD: upravljanje -> sve zone
+15 forward  accept       60        1
+;;; FWD: prosljedeni portovi
+16 forward  accept        0        0
+;;; FWD: IoT -> MQTT
+17 forward  accept        0        0
+;;; FWD: sve ostalo
+18 forward  drop        168        2

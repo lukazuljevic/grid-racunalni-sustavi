@@ -1,0 +1,8 @@
+# lozinke lab okoline (predlozak: .tajne.primjer)
+.tajne
+# velike datoteke koje skida host/setup-host.sh (Debian ISO, CHR slika)
+preuzimanja/
+# materijali kolegija (PDF-ovi s Merlina)
+upute/
+# lokalne postavke alata
+.claude/

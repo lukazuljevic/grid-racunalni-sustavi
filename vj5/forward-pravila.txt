@@ -1,0 +1,31 @@
+0  ;;; FWD: postojece veze
+   chain=forward action=accept connection-state=established,related,untracked
+ 
+1  ;;; FWD: neispravni paketi
+   chain=forward action=drop connection-state=invalid
+ 
+2  ;;; FWD: servisi -> internet
+   chain=forward action=accept in-interface=ether2 out-interface=ether1
+ 
+3  ;;; FWD: IoT -> internet
+   chain=forward action=accept in-interface=vlan20-iot out-interface=ether1
+ 
+4  ;;; FWD: servisi -> IoT
+   chain=forward action=accept in-interface=ether2 out-interface=vlan20-iot
+ 
+5  ;;; FWD: VPN -> sve zone
+   chain=forward action=accept in-interface=wg-grupa
+ 
+6  ;;; FWD: upravljanje -> sve zone
+   chain=forward action=accept in-interface=ether3
+ 
+7  ;;; FWD: prosljedeni portovi
+   chain=forward action=accept connection-nat-state=dstnat
+ 
+8  ;;; FWD: IoT -> MQTT
+   chain=forward action=accept protocol=tcp dst-address=192.168.88.10
+   in-interface=vlan20-iot dst-port=1883
+ 
+9  ;;; FWD: sve ostalo
+   chain=forward action=drop
+

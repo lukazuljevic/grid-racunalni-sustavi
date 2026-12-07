@@ -1,0 +1,6 @@
+# senzor smije samo objavljivati na teme ispod senzori/
+user senzor
+topic write senzori/#
+# sakupljac smije samo čitati teme ispod senzori/
+user sakupljac
+topic read senzori/#

@@ -1,0 +1,15 @@
+[Unit]
+Description=Sakupljac mjerenja (MQTT -> NAS)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+RequiresMountsFor=/mnt/nfs
+
+[Service]
+User=student
+EnvironmentFile=/etc/sakupljac/sakupljac.env
+ExecStart=/usr/bin/python3 /opt/sakupljac/sakupljac.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

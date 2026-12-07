@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 730" width="1280" height="730" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="str" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6f3f"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="730" fill="#ffffff"/>
+
+  <!-- naslov -->
+  <text x="30" y="46" font-size="26" font-weight="bold" fill="#222">Grupa 8 · topologija</text>
+
+  <!-- Internet -->
+  <ellipse cx="660" cy="100" rx="110" ry="30" fill="#eef3f8" stroke="#7a8da3" stroke-width="2"/>
+  <text x="660" y="107" font-size="20" font-weight="bold" fill="#33475b" text-anchor="middle">Internet</text>
+  <line x1="660" y1="130" x2="660" y2="180" stroke="#444" stroke-width="2.5"/>
+  <text x="672" y="161" font-size="15" fill="#333">ether1 (NAT)</text>
+
+  <!-- Laptop -->
+  <rect x="30" y="180" width="270" height="120" rx="10" fill="#f4f4f4" stroke="#555" stroke-width="2"/>
+  <text x="165" y="215" font-size="21" font-weight="bold" fill="#222" text-anchor="middle">Laptop</text>
+  <text x="165" y="245" font-size="16" fill="#333" text-anchor="middle">VirtualBox (4 VM-a)</text>
+  <text x="165" y="272" font-size="16" fill="#333" text-anchor="middle">WireGuard 10.10.10.2</text>
+
+  <!-- laptop - router: ether3 i tunel -->
+  <line x1="300" y1="220" x2="470" y2="220" stroke="#444" stroke-width="2.5"/>
+  <text x="385" y="210" font-size="15" fill="#333" text-anchor="middle">ether3</text>
+  <text x="385" y="239" font-size="14" fill="#333" text-anchor="middle">192.168.56.102</text>
+  <line x1="300" y1="270" x2="470" y2="270" stroke="#7b3fa0" stroke-width="3" stroke-dasharray="9,6"/>
+  <text x="385" y="291" font-size="15" fill="#7b3fa0" text-anchor="middle">VPN tunel</text>
+
+  <!-- Router -->
+  <rect x="470" y="180" width="380" height="120" rx="10" fill="#fff6e5" stroke="#c98a12" stroke-width="2.5"/>
+  <text x="660" y="215" font-size="23" font-weight="bold" fill="#222" text-anchor="middle">grs-router</text>
+  <text x="660" y="242" font-size="15" fill="#555" text-anchor="middle">MikroTik CHR</text>
+  <text x="660" y="275" font-size="17" fill="#333" text-anchor="middle">DHCP · DNS · NAT · vatrozid · VPN</text>
+
+  <!-- ether2 trunk -->
+  <line x1="660" y1="300" x2="660" y2="350" stroke="#444" stroke-width="3"/>
+  <text x="672" y="331" font-size="15" fill="#333">ether2 (trunk)</text>
+  <line x1="400" y1="350" x2="1040" y2="350" stroke="#444" stroke-width="3"/>
+  <line x1="400" y1="350" x2="400" y2="400" stroke="#444" stroke-width="3"/>
+  <line x1="1040" y1="350" x2="1040" y2="400" stroke="#444" stroke-width="3"/>
+
+  <!-- Zona servisi -->
+  <rect x="30" y="400" width="740" height="220" rx="12" fill="#eaf4ec" stroke="#3c8d57" stroke-width="2"/>
+  <text x="50" y="432" font-size="19" font-weight="bold" fill="#1f6f3f">ZONA SERVISI · 192.168.88.0/24</text>
+
+  <rect x="55" y="450" width="300" height="150" rx="8" fill="#ffffff" stroke="#3c8d57" stroke-width="2"/>
+  <text x="205" y="483" font-size="21" font-weight="bold" fill="#222" text-anchor="middle">grs-debian</text>
+  <text x="205" y="509" font-size="16" fill="#555" text-anchor="middle">192.168.88.10</text>
+  <text x="205" y="545" font-size="16" fill="#333" text-anchor="middle">web (nginx)</text>
+  <text x="205" y="571" font-size="16" fill="#333" text-anchor="middle">MQTT posrednik, sakupljač</text>
+
+  <rect x="445" y="450" width="300" height="150" rx="8" fill="#ffffff" stroke="#3c8d57" stroke-width="2"/>
+  <text x="595" y="483" font-size="21" font-weight="bold" fill="#222" text-anchor="middle">grs-nas</text>
+  <text x="595" y="509" font-size="16" fill="#555" text-anchor="middle">192.168.88.20</text>
+  <text x="595" y="545" font-size="16" fill="#333" text-anchor="middle">OpenMediaVault, RAID 1</text>
+  <text x="595" y="571" font-size="16" fill="#333" text-anchor="middle">SMB i NFS</text>
+
+  <!-- NFS -->
+  <line x1="355" y1="540" x2="443" y2="540" stroke="#1f6f3f" stroke-width="3" marker-end="url(#str)"/>
+  <text x="399" y="530" font-size="16" font-weight="bold" fill="#1f6f3f" text-anchor="middle">NFS</text>
+
+  <!-- Zona IoT -->
+  <rect x="830" y="400" width="420" height="220" rx="12" fill="#fdeeee" stroke="#c0504d" stroke-width="2"/>
+  <text x="850" y="432" font-size="19" font-weight="bold" fill="#a33">ZONA IoT · VLAN 20</text>
+
+  <rect x="890" y="450" width="300" height="150" rx="8" fill="#ffffff" stroke="#c0504d" stroke-width="2"/>
+  <text x="1040" y="483" font-size="21" font-weight="bold" fill="#222" text-anchor="middle">grs-iot</text>
+  <text x="1040" y="509" font-size="16" fill="#555" text-anchor="middle">192.168.20.30</text>
+  <text x="1040" y="545" font-size="16" fill="#333" text-anchor="middle">senzor</text>
+  <text x="1040" y="571" font-size="16" fill="#333" text-anchor="middle">(mjerenje svakih 10 s)</text>
+
+  <!-- IoT -> NAS blokirano -->
+  <line x1="888" y1="525" x2="747" y2="525" stroke="#c0504d" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <line x1="790" y1="515" x2="810" y2="535" stroke="#c0504d" stroke-width="4"/>
+  <line x1="810" y1="515" x2="790" y2="535" stroke="#c0504d" stroke-width="4"/>
+  <text x="800" y="503" font-size="12" fill="#c0504d" text-anchor="middle">blokirano</text>
+
+  <!-- MQTT: IoT -> Debian -->
+  <path d="M1040,600 L1040,670 L205,670 L205,602" fill="none" stroke="#1f6f3f" stroke-width="3.5" marker-end="url(#str)"/>
+  <text x="622" y="660" font-size="17" font-weight="bold" fill="#1f6f3f" text-anchor="middle">MQTT (TCP 1883): jedina dopuštena veza IoT → servisi</text>
+  <text x="622" y="700" font-size="15" fill="#555" text-anchor="middle">IoT smije još samo na internet; sve ostalo vatrozid odbacuje</text>
+</svg>

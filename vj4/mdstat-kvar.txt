@@ -1,0 +1,14 @@
+Personalities : [raid0] [raid1] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sdb[0]
+      8379392 blocks super 1.2 [2/1] [U_]
+      
+unused devices: <none>
+      Raid Devices : 2
+     Total Devices : 1
+             State : clean, degraded 
+    Active Devices : 1
+   Working Devices : 1
+    Failed Devices : 0
+     Spare Devices : 0
+    Number   Major   Minor   RaidDevice State
+/srv/dev-disk-by-uuid-f3f05113-fd38-4fff-9b11-2c0acacbfd17 /dev/md0 ext4 rw,relatime,quota,usrquota,grpquota

@@ -1,0 +1,15 @@
+Personalities : [raid1] [raid0] [raid6] [raid5] [raid4] [raid10] 
+md0 : active raid1 sdc[2] sdb[0]
+      8379392 blocks super 1.2 [2/2] [UU]
+      
+unused devices: <none>
+      Raid Devices : 2
+     Total Devices : 2
+             State : clean 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+    Number   Major   Minor   RaidDevice State
+       0       8       16        0      active sync   /dev/sdb
+       2       8       32        1      active sync   /dev/sdc

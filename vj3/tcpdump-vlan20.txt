@@ -1,0 +1,4 @@
+18:30:28.477574 08:00:27:90:02:03 > 08:00:27:fa:11:a5, ethertype 802.1Q (0x8100), length 102: vlan 20, p 0, ethertype IPv4 (0x0800), 192.168.88.10 > 192.168.20.30: ICMP echo request, id 2, seq 1, length 64
+18:30:28.477623 08:00:27:fa:11:a5 > 08:00:27:90:02:03, ethertype 802.1Q (0x8100), length 102: vlan 20, p 0, ethertype IPv4 (0x0800), 192.168.20.30 > 192.168.88.10: ICMP echo reply, id 2, seq 1, length 64
+18:30:29.487120 08:00:27:90:02:03 > 08:00:27:fa:11:a5, ethertype 802.1Q (0x8100), length 102: vlan 20, p 0, ethertype IPv4 (0x0800), 192.168.88.10 > 192.168.20.30: ICMP echo request, id 2, seq 2, length 64
+18:30:29.487156 08:00:27:fa:11:a5 > 08:00:27:90:02:03, ethertype 802.1Q (0x8100), length 102: vlan 20, p 0, ethertype IPv4 (0x0800), 192.168.20.30 > 192.168.88.10: ICMP echo reply, id 2, seq 2, length 64

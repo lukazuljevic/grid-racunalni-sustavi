@@ -1,0 +1,9 @@
+# Lozinke lab okoline. Kopirati u .tajne (chmod 600) i upisati vrijednosti.
+DEBIAN_USER=
+DEBIAN_PASS=
+ROUTER_PASS=
+OMV_ADMIN_PASS=
+NAS_UREDNIK_PASS=
+NAS_GOST_PASS=
+MQTT_SENZOR_PASS=
+MQTT_SAKUPLJAC_PASS=

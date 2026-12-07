@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Clan 1: topologija, VM-ovi, router i VPN (vjezbe 1 i 2). Oko 3 minute.
+# Dodatne stavke (samo ako profesor pita) su u ./demo/dodatno.sh
+source "$(dirname "$0")/zajednicko.sh"
+naslov "ČLAN 1 · Topologija, VM-ovi, router i VPN (vježbe 1 i 2)" \
+       "Prije: ./host/lab.sh up."
+
+korak "Topologija"
+opis "4 VM-a, dvije zone, router u sredini"
+na laptop "xdg-open demo/topologija.svg" "xdg-open demo/topologija.svg >/dev/null 2>&1"
+reci "Četiri VM-a na laptopu u VirtualBoxu. Router je u sredini: dijeli adrese, daje internet i odlučuje tko smije s kim."
+reci "Dvije zone: servisi (Debian, NAS) i IoT (VLAN 20). IoT smije samo na internet i na MQTT kod Debiana."
+reci "Laptop dolazi do routera preko ether3, a do VM-ova iza njega samo kroz WireGuard VPN."
+
+korak "Četiri VM-a i snapshotovi (vježba 1)"
+reci "VirtualBox je hipervizor tipa 2: aplikacija na laptopu. Svaki VM je datoteka s diskom i postavkama."
+opis "VM-ovi koji upravo rade u VirtualBoxu (hipervizor tipa 2)"
+na laptop "VBoxManage list runningvms"
+opis "spremljena stanja VM-a; *-vjezba5 je stanje koje predstavljamo"
+na laptop "VBoxManage snapshot grs-debian list --machinereadable | grep SnapshotName"
+reci "Snapshot je spremljeno stanje VM-a; *-vjezba5 je stanje koje predstavljamo. Nije backup: na istom je disku kao VM."
+
+korak "Router: sučelja, DHCP i DNS (vježba 2)"
+reci "MikroTik CHR je router kao VM. ether1 = internet (NAT VirtualBoxa), ether2 = lokalna mreža (trunk), ether3 = upravljanje s laptopa."
+opis "adrese routera: ether1 internet, ether2 LAN, vlan20-iot, ether3 laptop, wg-grupa VPN"
+na router "/ip address print"
+reci "Isto se vidi u WinBoxu na 192.168.56.102. Bez ether3 laptop ne bi mogao do routera: WAN je iza NAT-a, LAN je izoliran."
+opis "DHCP: router po MAC adresi svakom VM-u uvijek daje istu adresu"
+na router "/ip dhcp-server lease print"
+reci "Statički lease: router po MAC adresi uvijek daje istu adresu (Debian .10, NAS .20, IoT .20.30)."
+opis "Debian je adresu dobio od routera; default ruta vodi kroz router"
+na debian "ip -br a; ip route"
+reci "'default via 192.168.88.1': sav promet prema van ide kroz router."
+opis "DNS: imena *.grs.lan su statički zapisi na routeru"
+na router "/ip dns static print"
+reci "Imena (debian.grs.lan ...) su statički DNS zapisi na routeru. Zato govorimo imenima, ne adresama."
+
+korak "NAT: bez masquerade pravila Debian nema internet"
+trap 'izvrsi router "/ip firewall nat enable [find action=masquerade]" >/dev/null' EXIT   # NAT se vrati i ako prekinete skriptu
+opis "Debian ima internet"
+na debian "ping -c 2 -W 2 debian.org"
+reci "Sada isključujemo NAT pravilo na routeru."
+opis "isključujemo NAT (masquerade) na routeru"
+na router "/ip firewall nat disable [find action=masquerade]"
+opis "bez NAT-a paket izlazi s privatnom adresom i odgovor nema put natrag"
+na debian "ping -c 2 -W 2 debian.org"
+reci "Ping ne prolazi: paket izlazi s privatnom adresom 192.168.88.10 i odgovor nema put natrag."
+opis "vraćamo NAT"
+na router "/ip firewall nat enable [find action=masquerade]"
+izvrsi router "/ip firewall nat enable [find action=masquerade]" >/dev/null   # za svaki slucaj, i ako je korak preskocen
+opis "internet opet radi"
+na debian "ping -c 2 -W 2 debian.org"
+
+korak "VPN: do Debiana samo kroz WireGuard tunel"
+reci "Debian je u mreži koju laptop ne vidi. Tunel šifrira promet i nosi ga do routera (UDP 13231 na ether3)."
+opis "mreže koje laptop šalje kroz tunel (AllowedIPs)"
+na laptop "ip route | grep grs-router"
+reci "Ove mreže idu kroz tunel (AllowedIPs). Sve ostalo s laptopa ide normalnim putem."
+opis "SSH s laptopa u Debian, kroz tunel"
+na laptop "ssh grs-debian 'echo \"spojen na \$(hostname) kroz VPN\"'"
+reci "Gasimo tunel (traži lozinku laptopa)."
+opis "gasimo tunel"
+na laptop "sudo wg-quick down grs-router"
+opis "bez tunela laptop nema put do 192.168.88.0/24"
+na laptop "ssh -o ConnectTimeout=4 grs-debian hostname"
+reci "Bez tunela nema puta do 192.168.88.0/24. Palimo ga natrag."
+opis "palimo tunel natrag"
+na laptop "sudo wg-quick up grs-router"
+ip link show grs-router >/dev/null 2>&1 || sudo wg-quick up grs-router   # VPN mora ostati upaljen za ostale clanove
+kraj
